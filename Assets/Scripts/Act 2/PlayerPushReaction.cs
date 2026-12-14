@@ -11,6 +11,16 @@ public class PlayerPushReaction : MonoBehaviour
     [SerializeField] private Transform cameraEffectPivot;
     [SerializeField] private Volume volume;
 
+    [Header("Push sound")]
+    [SerializeField] private AudioSource pushSoundSource;
+    [Tooltip("Seconds from the start of the push before playing the AudioSource.")]
+    [SerializeField, Min(0f)] private float pushSoundDelay = 0f;
+
+    [Header("Fall sound")]
+    [SerializeField] private AudioSource fallSoundSource;
+    [Tooltip("Seconds from the start of the push before playing the AudioSource.")]
+    [SerializeField, Min(0f)] private float fallSoundDelay = 0f;
+
     [Header("Fall (seconds / meters)")]
     [SerializeField, Min(0.1f)] private float reactionDuration = 3.7f;
     [SerializeField, Min(0f)] private float pushDistance = 1.5f;
@@ -71,6 +81,8 @@ public class PlayerPushReaction : MonoBehaviour
     );
 
     private Coroutine pushCoroutine;
+    private Coroutine pushSoundCoroutine;
+    private Coroutine fallSoundCoroutine;
     private Vector3 startingCameraLocalPosition;
     private Quaternion startingCameraLocalRotation;
     private float startingVolumeWeight;
@@ -93,6 +105,14 @@ public class PlayerPushReaction : MonoBehaviour
             startingVolumeWeight = volume.weight;
     }
 
+    void Update()
+    {
+        if(Keyboard.current.pKey.wasPressedThisFrame)
+        {
+            Push();
+        }
+    }
+
     // Call from UnityEvent or another script.
     public void Push()
     {
@@ -110,7 +130,30 @@ public class PlayerPushReaction : MonoBehaviour
         }
 
         IsReacting = true;
+        if (pushSoundCoroutine != null)
+            StopCoroutine(pushSoundCoroutine);
+        pushSoundCoroutine = pushSoundSource != null ? StartCoroutine(PlayPushSound()) : null;
+        if (fallSoundCoroutine != null)
+            StopCoroutine(fallSoundCoroutine);
+        fallSoundCoroutine = fallSoundSource != null ? StartCoroutine(PlayFallSound()) : null;
+
         pushCoroutine = StartCoroutine(PushRoutine());
+    }
+
+    private IEnumerator PlayPushSound()
+    {
+        yield return new WaitForSeconds(Mathf.Max(0f, pushSoundDelay));
+        pushSoundCoroutine = null;
+        if (pushSoundSource != null)
+            pushSoundSource.Play();
+    }
+
+    private IEnumerator PlayFallSound()
+    {
+        yield return new WaitForSeconds(Mathf.Max(0f, fallSoundDelay));
+        fallSoundCoroutine = null;
+        if (fallSoundSource != null)
+            fallSoundSource.Play();
     }
 
     private IEnumerator PushRoutine()
@@ -173,6 +216,16 @@ public class PlayerPushReaction : MonoBehaviour
 
     public void StopReaction()
     {
+        if (pushSoundCoroutine != null)
+        {
+            StopCoroutine(pushSoundCoroutine);
+            pushSoundCoroutine = null;
+        }
+        if (fallSoundCoroutine != null)
+        {
+            StopCoroutine(fallSoundCoroutine);
+            fallSoundCoroutine = null;
+        }
         bool wasReacting = IsReacting;
         if (pushCoroutine != null)
         {
