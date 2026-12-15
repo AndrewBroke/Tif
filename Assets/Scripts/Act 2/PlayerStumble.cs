@@ -37,6 +37,16 @@ public class PlayerStumble : MonoBehaviour
     [Header("Настройки")]
     public bool onlyOnce = true;
 
+    [Header("Fall sound")]
+    public AudioSource fallAudioSource;
+    [Range(0f, 100f)]
+    public float fallSoundPercent = 100f;
+
+    [Header("Push sound")]
+    public AudioSource pushAudioSource;
+    [Range(0f, 100f)]
+    public float pushSoundPercent = 0f;
+
     private Vector3 originalPosition;
     private Quaternion originalRotation;
 
@@ -94,7 +104,8 @@ public class PlayerStumble : MonoBehaviour
                 fallPosition,
                 stumbleRotation,
                 fallRotation,
-                fallTime
+                fallTime,
+                true
             );
 
             // 3. Эффект удара о землю
@@ -147,8 +158,22 @@ public class PlayerStumble : MonoBehaviour
         Vector3 toPosition,
         Vector3 fromRotation,
         Vector3 toRotation,
-        float duration)
+        float duration,
+        bool playFallSound = false)
     {
+        bool soundPlayed = false;
+        bool pushSoundPlayed = false;
+        if (playFallSound && (duration <= 0f || pushSoundPercent <= 0f))
+        {
+            if (pushAudioSource != null) pushAudioSource.Play();
+            pushSoundPlayed = true;
+        }
+        if (playFallSound && (duration <= 0f || fallSoundPercent <= 0f))
+        {
+            PlayFallSound();
+            soundPlayed = true;
+        }
+
         if (duration <= 0f)
         {
             ApplyCameraPose(
@@ -168,6 +193,17 @@ public class PlayerStumble : MonoBehaviour
             timer += Time.deltaTime;
 
             float t = Mathf.Clamp01(timer / duration);
+            if (playFallSound && !soundPlayed && t * 100f >= fallSoundPercent)
+            {
+                PlayFallSound();
+                soundPlayed = true;
+            }
+
+            if (playFallSound && !pushSoundPlayed && t * 100f >= pushSoundPercent)
+            {
+                if (pushAudioSource != null) pushAudioSource.Play();
+                pushSoundPlayed = true;
+            }
 
             // Плавное начало и конец движения
             t = Mathf.SmoothStep(0f, 1f, t);
@@ -190,6 +226,12 @@ public class PlayerStumble : MonoBehaviour
         }
 
         ApplyCameraPose(toPosition, endRot);
+    }
+
+    private void PlayFallSound()
+    {
+        if (fallAudioSource != null)
+            fallAudioSource.Play();
     }
 
     private void ApplyCameraPose(
