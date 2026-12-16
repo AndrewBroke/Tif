@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1163753109432437635}
+  - component: {fileID: 7859345038801222341}
   m_Layer: 0
   m_Name: "\u0411\u0440\u0430\u0442\u0441\u043A\u0430\u044F \u043C\u043E\u0433\u0438\u043B\u0430
     1"
@@ -17,6 +18,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7859345038801222341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2671178275542514537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 498795664c1d47bdaf576a8bf2646d62, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GraveWomenCrying
+  cryingClip: {fileID: 8300000, guid: f685eeec6c3a7e247b20911a3687eeba, type: 3}
+  output: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
+  volume: 0.3
+  minDistance: 1
+  maxDistance: 6
 --- !u!4 &1163753109432437635
 Transform:
   m_ObjectHideFlags: 0
@@ -516,8 +534,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7800000000000000200}
   m_SourcePrefab: {fileID: 100100000, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+--- !u!1 &7800000000000000100 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+  m_PrefabInstance: {fileID: 1298592057169848889}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7800000000000000200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800000000000000100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255c6a9c092e41f2a1530664d4a9bdda, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RandomMedicGrowl
+  growl: {fileID: 8300000, guid: a73542740cd23094fb6bf68390455957, type: 3}
+  output: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
+  volume: 0.3
+  minDelay: 3
+  maxDelay: 6
+  minPitch: 0.9
+  maxPitch: 1.1
+  minDistance: 1
+  maxDistance: 15
 --- !u!4 &6404771974096882477 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5397516555177992468, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
@@ -1346,8 +1393,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7800000000000000201}
   m_SourcePrefab: {fileID: 100100000, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+--- !u!1 &7800000000000000101 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+  m_PrefabInstance: {fileID: 3756134663868278916}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7800000000000000201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800000000000000101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255c6a9c092e41f2a1530664d4a9bdda, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RandomMedicGrowl
+  growl: {fileID: 8300000, guid: a73542740cd23094fb6bf68390455957, type: 3}
+  output: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
+  volume: 0.3
+  minDelay: 3
+  maxDelay: 6
+  minPitch: 0.9
+  maxPitch: 1.1
+  minDistance: 1
+  maxDistance: 15
 --- !u!4 &9135459652057352592 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5397516555177992468, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
@@ -1432,8 +1508,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7800000000000000202}
   m_SourcePrefab: {fileID: 100100000, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+--- !u!1 &7800000000000000102 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+  m_PrefabInstance: {fileID: 4270140230653113866}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7800000000000000202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800000000000000102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255c6a9c092e41f2a1530664d4a9bdda, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RandomMedicGrowl
+  growl: {fileID: 8300000, guid: a73542740cd23094fb6bf68390455957, type: 3}
+  output: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
+  volume: 0.3
+  minDelay: 3
+  maxDelay: 6
+  minPitch: 0.9
+  maxPitch: 1.1
+  minDistance: 1
+  maxDistance: 15
 --- !u!4 &8189023377101575966 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5397516555177992468, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
@@ -1611,8 +1716,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7800000000000000203}
   m_SourcePrefab: {fileID: 100100000, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+--- !u!1 &7800000000000000103 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+  m_PrefabInstance: {fileID: 4975314720532473242}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7800000000000000203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800000000000000103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255c6a9c092e41f2a1530664d4a9bdda, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RandomMedicGrowl
+  growl: {fileID: 8300000, guid: a73542740cd23094fb6bf68390455957, type: 3}
+  output: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
+  volume: 0.3
+  minDelay: 3
+  maxDelay: 6
+  minPitch: 0.9
+  maxPitch: 1.1
+  minDistance: 1
+  maxDistance: 15
 --- !u!4 &1147303916890784910 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5397516555177992468, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
@@ -1883,8 +2017,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7800000000000000204}
   m_SourcePrefab: {fileID: 100100000, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+--- !u!1 &7800000000000000104 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+  m_PrefabInstance: {fileID: 5714291696186645459}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7800000000000000204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800000000000000104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255c6a9c092e41f2a1530664d4a9bdda, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RandomMedicGrowl
+  growl: {fileID: 8300000, guid: a73542740cd23094fb6bf68390455957, type: 3}
+  output: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
+  volume: 0.3
+  minDelay: 3
+  maxDelay: 6
+  minPitch: 0.9
+  maxPitch: 1.1
+  minDistance: 1
+  maxDistance: 15
 --- !u!4 &408396758042278599 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5397516555177992468, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
@@ -1969,8 +2132,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7800000000000000205}
   m_SourcePrefab: {fileID: 100100000, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+--- !u!1 &7800000000000000105 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+  m_PrefabInstance: {fileID: 5735024189795247838}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7800000000000000205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800000000000000105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255c6a9c092e41f2a1530664d4a9bdda, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RandomMedicGrowl
+  growl: {fileID: 8300000, guid: a73542740cd23094fb6bf68390455957, type: 3}
+  output: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
+  volume: 0.3
+  minDelay: 3
+  maxDelay: 6
+  minPitch: 0.9
+  maxPitch: 1.1
+  minDistance: 1
+  maxDistance: 15
 --- !u!4 &392150343311951818 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5397516555177992468, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
@@ -2892,8 +3084,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7800000000000000206}
   m_SourcePrefab: {fileID: 100100000, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+--- !u!1 &7800000000000000106 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+  m_PrefabInstance: {fileID: 8191052302671559703}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7800000000000000206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800000000000000106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255c6a9c092e41f2a1530664d4a9bdda, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RandomMedicGrowl
+  growl: {fileID: 8300000, guid: a73542740cd23094fb6bf68390455957, type: 3}
+  output: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
+  volume: 0.3
+  minDelay: 3
+  maxDelay: 6
+  minPitch: 0.9
+  maxPitch: 1.1
+  minDistance: 1
+  maxDistance: 15
 --- !u!4 &4272686923267349763 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5397516555177992468, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
@@ -2978,8 +3199,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7800000000000000207}
   m_SourcePrefab: {fileID: 100100000, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+--- !u!1 &7800000000000000107 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+  m_PrefabInstance: {fileID: 8294844446043866076}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7800000000000000207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800000000000000107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255c6a9c092e41f2a1530664d4a9bdda, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RandomMedicGrowl
+  growl: {fileID: 8300000, guid: a73542740cd23094fb6bf68390455957, type: 3}
+  output: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
+  volume: 0.3
+  minDelay: 3
+  maxDelay: 6
+  minPitch: 0.9
+  maxPitch: 1.1
+  minDistance: 1
+  maxDistance: 15
 --- !u!4 &4177899710863745736 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5397516555177992468, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
@@ -3064,8 +3314,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7800000000000000208}
   m_SourcePrefab: {fileID: 100100000, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+--- !u!1 &7800000000000000108 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5095672696935752350, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}
+  m_PrefabInstance: {fileID: 9137201186135283367}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7800000000000000208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7800000000000000108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 255c6a9c092e41f2a1530664d4a9bdda, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RandomMedicGrowl
+  growl: {fileID: 8300000, guid: a73542740cd23094fb6bf68390455957, type: 3}
+  output: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
+  volume: 0.3
+  minDelay: 3
+  maxDelay: 6
+  minPitch: 0.9
+  maxPitch: 1.1
+  minDistance: 1
+  maxDistance: 15
 --- !u!4 &3758826343495874483 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5397516555177992468, guid: bb6532edba6717842995490fa2ce0fc3, type: 3}

@@ -1187,6 +1187,9 @@ MonoBehaviour:
   biteAnimationSpeed: 1
   biteDamageTime: 0.5
   grabCooldown: 2
+  biteSound: {fileID: 8300000, guid: 0857a6152bba0734e9be1627d0b12135, type: 3}
+  biteSoundVolumePercent: 15
+  biteSoundTimePercent: 7
   biteVolumeWeight:
     serializedVersion: 2
     m_Curve:

@@ -38,6 +38,16 @@ public class PlayerPitTumble : MonoBehaviour, ISerializationCallbackReceiver
     [SerializeField, Range(0f, 45f)] private float rotationRandomness = 12f;
     [SerializeField, Min(0f)] private float randomnessFrequency = 2.5f;
 
+    [Header("Tumble sound")]
+    [SerializeField] private AudioClip tumbleSound;
+    [Tooltip("Playback time as a percentage of the entire fall sequence.")]
+    [SerializeField, Range(0f, 100f)] private float tumbleSoundPercent = 28f;
+    [SerializeField, Range(0f, 1f)] private float tumbleSoundVolume = 1f;
+    [SerializeField] private AudioClip fallImpactSound;
+    [Tooltip("Playback time as a percentage of the entire fall sequence.")]
+    [SerializeField, Range(0f, 100f)] private float fallImpactSoundPercent = 28f;
+    [SerializeField, Range(0f, 1f)] private float fallImpactSoundVolume = 1f;
+
     [Header("Post-processing")]
     [SerializeField] private Volume fallRollVolume;
 
@@ -59,6 +69,9 @@ public class PlayerPitTumble : MonoBehaviour, ISerializationCallbackReceiver
     private float elapsed;
     private Vector3 rotationNoiseSeed;
     private bool hasTeleported;
+    private AudioSource tumbleAudioSource;
+    private bool tumbleSoundPlayed;
+    private bool fallImpactSoundPlayed;
 
     public bool IsTumbling { get; private set; }
     public float TotalDuration => Mathf.Max(0f, fallDuration) + Mathf.Max(0f, tumbleDuration)
@@ -85,7 +98,13 @@ public class PlayerPitTumble : MonoBehaviour, ISerializationCallbackReceiver
         sideFallDuration = -1f;
     }
 
-    private void Awake() => movement = GetComponent<FirstPersonController>();
+    private void Awake()
+    {
+        movement = GetComponent<FirstPersonController>();
+        tumbleAudioSource = gameObject.AddComponent<AudioSource>();
+        tumbleAudioSource.playOnAwake = false;
+        tumbleAudioSource.spatialBlend = 0f;
+    }
 
     private void Update()
     {
@@ -101,6 +120,7 @@ public class PlayerPitTumble : MonoBehaviour, ISerializationCallbackReceiver
         }
 
         elapsed += Time.deltaTime;
+        PlaySoundsIfDue();
         float teleportTime = Mathf.Max(0f, fallDuration) + Mathf.Max(0f, tumbleDuration) * 0.5f;
         if (teleportDuringTumble && !hasTeleported && view != null && elapsed >= teleportTime)
             TeleportPlayer();
@@ -125,14 +145,32 @@ public class PlayerPitTumble : MonoBehaviour, ISerializationCallbackReceiver
         brainWasEnabled = brain != null && brain.enabled;
         movementWasEnabled = movement.enabled;
         elapsed = 0f;
+        tumbleSoundPlayed = false;
+        fallImpactSoundPlayed = false;
+        tumbleAudioSource.Stop();
         hasTeleported = false;
         rotationNoiseSeed = new Vector3(Random.Range(0f, 1000f),
             Random.Range(0f, 1000f), Random.Range(0f, 1000f));
         IsTumbling = true;
+        PlaySoundsIfDue();
         if (fallRollVolume != null) fallRollVolume.weight = 1f;
         PlayerControlLocks.Acquire(this);
         movement.enabled = false;
         if (brain != null) brain.enabled = false;
+    }
+
+    private void PlaySoundsIfDue()
+    {
+        if (!tumbleSoundPlayed && elapsed >= TotalDuration * tumbleSoundPercent / 100f)
+        {
+            tumbleSoundPlayed = true;
+            if (tumbleSound != null) tumbleAudioSource.PlayOneShot(tumbleSound, tumbleSoundVolume);
+        }
+        if (!fallImpactSoundPlayed && elapsed >= TotalDuration * fallImpactSoundPercent / 100f)
+        {
+            fallImpactSoundPlayed = true;
+            if (fallImpactSound != null) tumbleAudioSource.PlayOneShot(fallImpactSound, fallImpactSoundVolume);
+        }
     }
 
     private void LateUpdate()

@@ -54,12 +54,18 @@ public class MedicFinishCutscene : MonoBehaviour
     [Range(0f, 1f)] [SerializeField] private float blackoutStartDuringLower = 0.15f;
     [Min(0f)] [SerializeField] private float cameraReturnTime = 0.35f;
 
-    [Header("Audio: use 2D AudioSources")]
-    [SerializeField] private AudioSource impactSource;
-    [SerializeField] private AudioClip impactSound;
-    [SerializeField] private AudioSource ringingSource;
-    [SerializeField] private AudioClip ringingSound;
-    [Range(0f, 1f)] [SerializeField] private float ringingVolume = 0.35f;
+    [System.Serializable]
+    private class SwingSound
+    {
+        public AudioSource source;
+        [Range(0f, 100f)] public float percent;
+    }
+
+    [Header("Swing sounds: percentage of raise, pause and lower")]
+    [SerializeField] private SwingSound logSwingSound;
+    [SerializeField] private SwingSound largeSwingSound;
+    [SerializeField] private SwingSound logHitSound;
+    [SerializeField] private SwingSound earRingingSound;
 
     [Header("Events (e.g. disable and enable player movement)")]
     public UnityEvent onBegin;
@@ -151,6 +157,8 @@ public class MedicFinishCutscene : MonoBehaviour
             // Disable the player's movement/look controller through onBegin if it fights the camera rig.
             onBegin?.Invoke();
 
+            StartCoroutine(PlaySwingSounds());
+
             // 1. Slow lift: move both the log and camera.
             yield return AnimatePose(start, raised, raiseTime, raiseCurve, false);
 
@@ -165,21 +173,9 @@ public class MedicFinishCutscene : MonoBehaviour
             if (impactDelayAfterBlack > 0f)
                 yield return new WaitForSecondsRealtime(impactDelayAfterBlack);
 
-            // 4. Fully black: cue audio and trigger the medic Animator.
-            if (impactSource != null && impactSound != null)
-                impactSource.PlayOneShot(impactSound);
-
+            // 4. Fully black: switch the medic to the final state.
             medicBefore.SetActive(false);
             medicDead.SetActive(true);
-
-            if (ringingSource != null && ringingSound != null)
-            {
-                ringingSource.Stop();
-                ringingSource.clip = ringingSound;
-                ringingSource.loop = true;
-                ringingSource.volume = ringingVolume;
-                ringingSource.Play();
-            }
 
             if (hideLogAfterImpact)
                 logPivot.gameObject.SetActive(false);
@@ -204,8 +200,7 @@ public class MedicFinishCutscene : MonoBehaviour
             yield return FadeBlack(1f, blinkAlpha, blinkOpenTime);
             yield return FadeBlack(blinkAlpha, 1f, blinkCloseTime);
 
-            // 6. Reveal the scene, gradually fading out the ringing sound.
-            float originalRingVolume = ringingSource != null ? ringingSource.volume : 0f;
+            // 6. Reveal the scene.
             float elapsed = 0f;
 
             while (elapsed < revealTime)
@@ -215,19 +210,10 @@ public class MedicFinishCutscene : MonoBehaviour
                 float eased = Mathf.SmoothStep(0f, 1f, t);
                 blackScreen.alpha = 1f - eased;
 
-                if (ringingSource != null && ringingSource.isPlaying)
-                    ringingSource.volume = Mathf.Lerp(originalRingVolume, 0f, eased);
-
                 yield return null;
             }
 
             blackScreen.alpha = 0f;
-
-            if (ringingSource != null)
-            {
-                ringingSource.Stop();
-                ringingSource.volume = ringingVolume;
-            }
 
             // The log pivot is reset so Play() will not accumulate offsets if retriggered.
             logPivot.localPosition = initialLogPosition;
@@ -241,6 +227,29 @@ public class MedicFinishCutscene : MonoBehaviour
         {
             IsPlaying = false;
             PlayerControlLocks.Release(this);
+        }
+    }
+
+    private IEnumerator PlaySwingSounds()
+    {
+        SwingSound[] swingSounds = { logSwingSound, largeSwingSound, logHitSound, earRingingSound };
+
+        float duration = Mathf.Max(0f, raiseTime) + Mathf.Max(0f, raisedPause) + Mathf.Max(0f, lowerTime);
+        float elapsed = 0f;
+        bool[] played = new bool[swingSounds.Length];
+        while (true)
+        {
+            float percent = duration > 0f ? Mathf.Clamp01(elapsed / duration) * 100f : 100f;
+            for (int i = 0; i < swingSounds.Length; i++)
+            {
+                SwingSound sound = swingSounds[i];
+                if (played[i] || sound == null || percent < sound.percent) continue;
+                played[i] = true;
+                if (sound.source != null) sound.source.Play();
+            }
+            if (percent >= 100f) yield break;
+            yield return null;
+            elapsed += Time.unscaledDeltaTime;
         }
     }
 

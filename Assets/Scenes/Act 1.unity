@@ -6834,7 +6834,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &830891845
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12574,7 +12574,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u0423\u043F\u043E\u043B\u043D\u043E\u043C\u043E\u0447\u0435\u043D\u043D\u044B\u0439
     \u0427\u0435\u043A\u0430\u0442\u0438\u0444\u0430\n\u0410. \u041F. \u0412\u0435\u0434\u0435\u043D\u0435\u0435\u0432\n\u043F\u043E\u0434\u043F\u0438\u0441\u044C\n\u041C.
-    \u041F.t"
+    \u041F."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 1ccaf0f5f6812164b9cbd8db3de09220, type: 2}
   m_sharedMaterial: {fileID: 1986982139406550747, guid: 1ccaf0f5f6812164b9cbd8db3de09220, type: 2}

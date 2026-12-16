@@ -13,6 +13,12 @@ public partial class ProximityChaser
     [SerializeField, Range(0f, 1f)] private float biteDamageTime = 0.5f;
     [SerializeField, Min(0f)] private float grabCooldown = 2f;
 
+    [Header("Bite sound")]
+    [SerializeField] private AudioClip biteSound;
+    [SerializeField, Range(0f, 100f)] private float biteSoundVolumePercent = 15f;
+    [Tooltip("Moment in the bite animation when the sound plays, as a percentage.")]
+    [SerializeField, Range(0f, 100f)] private float biteSoundTimePercent = 7f;
+
     [Header("Bite effect")]
     [Tooltip("X: bite animation progress (0–1). Y: Medic Bite Volume weight (0–1).")]
     [SerializeField] private AnimationCurve biteVolumeWeight = new AnimationCurve(
@@ -44,6 +50,7 @@ public partial class ProximityChaser
     private float nextGrabTime;
     private bool returningCamera;
     private bool biteDamageApplied;
+    private bool biteSoundPlayed;
     private bool grabSetupWarningShown;
 
     private bool TryBeginGrab()
@@ -81,6 +88,7 @@ public partial class ProximityChaser
         IsGrabbing = true;
         returningCamera = false;
         biteDamageApplied = false;
+        biteSoundPlayed = false;
         grabElapsed = 0f;
         StopMoving();
 
@@ -136,6 +144,12 @@ public partial class ProximityChaser
 
         grabElapsed += Time.deltaTime;
         float biteProgress = Mathf.Clamp01(characterAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime);
+        if (!biteSoundPlayed && biteProgress >= biteSoundTimePercent / 100f)
+        {
+            biteSoundPlayed = true;
+            if (biteSound != null)
+                AudioSource.PlayClipAtPoint(biteSound, activeGrabCamera.transform.position, biteSoundVolumePercent / 100f);
+        }
         if (!biteDamageApplied && !player.IsDead && biteProgress >= biteDamageTime)
         {
             biteDamageApplied = true;
