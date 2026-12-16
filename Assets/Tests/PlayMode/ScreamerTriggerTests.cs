@@ -194,17 +194,21 @@ public class ScreamerTriggerTests
     [UnityTest]
     public IEnumerator SoundOutlivesCharacterAndRetainedPrefabCanRepeat()
     {
-        Component trigger = CreateTrigger(once: false, destroy: false);
+        Component trigger = CreateTrigger(sceneCharacter: true, once: false, destroy: false);
         AudioClip clip = AudioClip.Create("Test scare", 44100 * 5, 1, 44100, false);
         cleanup.Add(clip);
-        Set(trigger, "screamerSound", clip);
+        GameObject sourceCharacter = Get<GameObject>(trigger, "medicPrefabOrCharacter");
+        AudioSource scareSource = Array.Find(sourceCharacter.GetComponentsInChildren<AudioSource>(true),
+            s => s.spatialBlend == 0f);
+        Assert.That(scareSource, Is.Not.Null);
+        scareSource.clip = clip;
         Activate(trigger);
         GameObject character = Get<GameObject>(trigger, "character");
         yield return WaitForFinish(trigger);
         AudioSource sound = Array.Find(Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None),
             s => s.clip == clip);
         Assert.That(sound != null && sound.gameObject.activeSelf, Is.True, "Sound object must survive character cleanup");
-        Assert.That(sound.spatialBlend, Is.EqualTo(1f));
+        Assert.That(sound.spatialBlend, Is.EqualTo(0f));
         Activate(trigger);
         Assert.That(Get<GameObject>(trigger, "character"), Is.SameAs(character));
         Assert.That(Running(trigger), Is.True);

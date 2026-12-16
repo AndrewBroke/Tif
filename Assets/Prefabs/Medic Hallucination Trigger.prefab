@@ -142,7 +142,7 @@ MonoBehaviour:
   civilianRotationOffset: {x: 0, y: 0, z: 0}
   civilianScaleMultiplier: {x: 1, y: 1, z: 1}
   spawnSound: {fileID: 0}
-  chaseSound: {fileID: 0}
+  chaseSound: {fileID: 8300000, guid: c9cee4bce365b5440bff910075ae8fc5, type: 3}
   fallSound: {fileID: 0}
   medicPrefabOrCharacter: {fileID: 6954772788684518446, guid: d6c76e3a818a4664c8a57172e9efd5f2, type: 3}
   spawnPoint: {fileID: 840821882331171140}
@@ -160,8 +160,8 @@ MonoBehaviour:
   screamerSound: {fileID: 0}
   soundMixerGroup: {fileID: 24300002, guid: 73772b4135562324dbc9d5d74f3a5625, type: 2}
   soundVolume: 1
-  soundMinDistance: 1
-  soundMaxDistance: 25
+  soundMinDistance: 10
+  soundMaxDistance: 50
   destroyOnFinish: 1
   triggerOnce: 1
   playerTag: Player

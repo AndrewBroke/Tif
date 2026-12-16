@@ -46,6 +46,7 @@ public sealed partial class ScreamerTrigger : MonoBehaviour
     private bool hasTriggered;
     private float startedAt;
     private Vector3 targetPosition;
+    private MedicCrawlScreamerSounds crawlSounds;
 
     public bool IsRunning => running;
     public bool HasTriggered => hasTriggered;
@@ -136,7 +137,8 @@ public sealed partial class ScreamerTrigger : MonoBehaviour
         PrepareCorpseInteraction();
         if (disableCharacterScripts)
             foreach (MonoBehaviour behaviour in character.GetComponentsInChildren<MonoBehaviour>(true))
-                if (!IsCorpseInteractionBehaviour(behaviour))
+                if (!IsCorpseInteractionBehaviour(behaviour) && !(behaviour is MedicCrawlScreamerSounds)
+                    && !(mode == ScareMode.ChaseAndFall && behaviour is NPCFootstepAudio))
                     behaviour.enabled = false;
 
         foreach (Rigidbody body in character.GetComponentsInChildren<Rigidbody>(true))
@@ -225,7 +227,11 @@ public sealed partial class ScreamerTrigger : MonoBehaviour
         if (mode == ScareMode.ChaseAndFall)
             StartChase(animator);
         else
-            PlaySound(spawn.position);
+        {
+            crawlSounds = character.GetComponentInChildren<MedicCrawlScreamerSounds>(true);
+            if (crawlSounds != null)
+                crawlSounds.Begin(agent);
+        }
     }
 
     private void Update()
@@ -258,12 +264,11 @@ public sealed partial class ScreamerTrigger : MonoBehaviour
         // A cleared path can report zero remainingDistance while still far from the goal.
         if (agent.remainingDistance <= tolerance
             && Vector3.Distance(agent.nextPosition, targetPosition) <= tolerance + 0.05f)
+        {
+            if (crawlSounds != null)
+                crawlSounds.Complete();
             Finish();
-    }
-
-    private void PlaySound(Vector3 position)
-    {
-        PlayOneShot(screamerSound, position);
+        }
     }
 
     private void PlayOneShot(AudioClip clip, Vector3 position)
@@ -294,6 +299,11 @@ public sealed partial class ScreamerTrigger : MonoBehaviour
     private void Finish()
     {
         running = false;
+        if (crawlSounds != null)
+        {
+            crawlSounds.End();
+            crawlSounds = null;
+        }
         StopHallucination();
         if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
