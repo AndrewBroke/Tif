@@ -7,6 +7,7 @@ public class RandomMedicGrowl : MonoBehaviour
     [SerializeField] private AudioClip growl;
     [SerializeField] private AudioMixerGroup output;
     [SerializeField, Range(0f, 1f)] private float volume = 1f;
+    [SerializeField] private bool playImmediately;
     [SerializeField, Min(0f)] private float minDelay = 3f;
     [SerializeField, Min(0f)] private float maxDelay = 6f;
     [SerializeField] private float minPitch = 0.9f;
@@ -33,9 +34,12 @@ public class RandomMedicGrowl : MonoBehaviour
 
     private IEnumerator PlayGrowls()
     {
+        bool firstGrowl = true;
         while (growl != null)
         {
-            yield return new WaitForSeconds(Random.Range(Mathf.Max(0f, minDelay), Mathf.Max(minDelay, maxDelay)));
+            if (!firstGrowl || !playImmediately)
+                yield return new WaitForSeconds(Random.Range(Mathf.Max(0f, minDelay), Mathf.Max(minDelay, maxDelay)));
+            firstGrowl = false;
             source.pitch = Random.Range(minPitch, maxPitch);
             source.Play();
             while (source.isPlaying) yield return null;
